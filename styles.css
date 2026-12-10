@@ -212,6 +212,7 @@ html.no-webgl .hero__fallback{display:block}
   .card{padding:24px 20px 20px}
 }
 @media (max-width:400px){
+  .eyebrow{flex-direction:column;align-items:flex-start;gap:7px}
   .hero__cta{gap:10px}
   .hero__cta .btn{flex:1 1 100%}
   .eyebrow{font-size:11px;gap:8px}
