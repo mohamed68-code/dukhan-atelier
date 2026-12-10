@@ -349,9 +349,9 @@
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(w, h, false);
-      rig.position.y = w < 560 ? 0.46 : 0.0;
+      rig.position.y = w < 560 ? 0.78 : 0.0;
       rig.position.x = 0;
-      rig.scale.setScalar(w < 560 ? 0.8 : 1);
+      rig.scale.setScalar(w < 560 ? 0.7 : 1);
       smokeMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
       sparkMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
     }
