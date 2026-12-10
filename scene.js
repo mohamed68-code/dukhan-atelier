@@ -41,7 +41,7 @@
     renderer.setPixelRatio(DPR);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.16;
 
     var scene = new THREE.Scene();
     scene.background = new THREE.Color(0x06060a);
@@ -99,7 +99,7 @@
     scene.add(rig);
 
     var brass = new THREE.MeshStandardMaterial({
-      color: 0xc39a3c, metalness: 1, roughness: 0.2, envMapIntensity: 1.5, side: THREE.DoubleSide
+      color: 0xd2ab52, metalness: 1, roughness: 0.15, envMapIntensity: 2.0, side: THREE.DoubleSide
     });
     var brassDark = new THREE.MeshStandardMaterial({
       color: 0x7d5f1c, metalness: 1, roughness: 0.42, envMapIntensity: 1.1, side: THREE.DoubleSide
@@ -140,11 +140,6 @@
       rig.add(spike);
     }
 
-    // مقبض
-    var handle = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.028, 10, 40, Math.PI * 1.25), brass);
-    handle.position.set(0.62, 0.62, 0);
-    handle.rotation.z = -0.5;
-    rig.add(handle);
 
     // جمرة متوهجة داخل الوعاء
     var emberMat = new THREE.MeshStandardMaterial({
@@ -187,9 +182,17 @@
     glow.position.y = 0.012;
     scene.add(glow);
 
+    var mouthGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTexture(), color: 0xffb066, transparent: true,
+      blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.8
+    }));
+    mouthGlow.scale.set(1.75, 1.75, 1);
+    mouthGlow.position.set(0, 1.03, 0);
+    rig.add(mouthGlow);
+
     /* ---------- الدخان ---------- */
     var isSmall = window.innerWidth < 620;
-    var COUNT = isSmall ? 1400 : 2600;
+    var COUNT = isSmall ? 1800 : 3400;
 
     var pos = new Float32Array(COUNT * 3);
     var seed = new Float32Array(COUNT);
@@ -198,13 +201,13 @@
 
     for (var p = 0; p < COUNT; p++) {
       var ang = Math.random() * Math.PI * 2;
-      var rad = Math.pow(Math.random(), 0.7) * 0.3;
+      var rad = Math.pow(Math.random(), 0.7) * 0.26;
       pos[p * 3 + 0] = Math.cos(ang) * rad;
-      pos[p * 3 + 1] = 1.02 + Math.random() * 0.06;
+      pos[p * 3 + 1] = 0.96 + Math.random() * 0.09;
       pos[p * 3 + 2] = Math.sin(ang) * rad;
       seed[p] = Math.random();
       speed[p] = 0.55 + Math.random() * 0.85;
-      size[p] = 12 + Math.random() * 26;
+      size[p] = 10 + Math.random() * 22;
     }
 
     var smokeGeo = new THREE.BufferGeometry();
@@ -231,7 +234,7 @@
         '  vec3 p = position;',
         '  float life = fract(uTime * aSpeed * 0.075 + aSeed);',
         '  vLife = life;',
-        '  p.y += life * 3.1;',
+        '  p.y += life * 2.6;',
         '  p.x += sin(uTime * 0.55 + aSeed * 41.0 + life * 7.0) * (0.06 + life * 0.62);',
         '  p.z += cos(uTime * 0.47 + aSeed * 23.0 + life * 6.0) * (0.06 + life * 0.5);',
         '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
@@ -247,10 +250,10 @@
         '  vec2 c = gl_PointCoord - 0.5;',
         '  float d = length(c);',
         '  float alpha = smoothstep(0.5, 0.0, d);',
-        '  alpha *= smoothstep(0.0, 0.14, vLife) * (1.0 - smoothstep(0.5, 1.0, vLife));',
+        '  alpha *= smoothstep(0.0, 0.08, vLife) * (1.0 - smoothstep(0.45, 1.0, vLife));',
         '  vec3 col = mix(uColorA, uColorB, smoothstep(0.05, 0.75, vLife));',
         '  if (alpha <= 0.001) discard;',
-        '  gl_FragColor = vec4(col, alpha * 0.11);',
+        '  gl_FragColor = vec4(col, alpha * 0.15);',
         '}'
       ].join('\n'),
       transparent: true,
@@ -313,6 +316,10 @@
 
     /* ---------- إضاءة ---------- */
     scene.add(new THREE.AmbientLight(0x2a2118, 0.85));
+
+    var rim = new THREE.DirectionalLight(0xffd6a8, 2.6);
+    rim.position.set(-1.4, 2.6, -3.4);
+    scene.add(rim);
 
     var key = new THREE.DirectionalLight(0xffd9a0, 2.1);
     key.position.set(2.6, 4.6, 3.1);
