@@ -210,6 +210,14 @@ html.no-webgl .hero__fallback{display:block}
   .stats li{min-width:74px}
   .card{padding:24px 20px 20px}
 }
+@media (max-width:400px){
+  .hero__cta{gap:10px}
+  .hero__cta .btn{flex:1 1 100%}
+  .eyebrow{font-size:11px;gap:8px}
+  .chip{font-size:10px;padding:4px 10px}
+  .wordmark{font-size:clamp(62px,20vw,92px)}
+  .hero__sub{font-size:19px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
